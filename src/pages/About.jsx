@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom";
 import "./About.css";
 
+import iyanda from "../assets/iyanda.jpg";
+import chiweuba from "../assets/chiweuba.jpg";
+import deji from "../assets/deji.png";
+import samuel from "../assets/samuel.png";
+
 const team = [
-  { name: "Iyanda Olawale Daniel", role: "Developer & Team Lead", emoji: "👨‍💻" },
-  { name: "Ugbo Chiweuba Ebenezer", role: "Research & Legal Analyst", emoji: "📚" },
-  { name: "Deji Stephen", role: "Product Strategist", emoji: "🧠" },
-  { name: "Owoeye Samuel", role: "UI/UX Designer", emoji: "🎨" },
+  { name: "Iyanda Olawale Daniel", role: "Developer & Team Lead", img: iyanda },
+  { name: "Ugbo Chiweuba Ebenezer", role: "Research & Legal Analyst", img: chiweuba },
+  { name: "Deji Stephen", role: "Product Strategist", img: deji },
+  { name: "Owoeye Samuel", role: "UI/UX Designer", img: samuel },
 ];
 
 export default function About() {
@@ -54,7 +59,7 @@ export default function About() {
         <div className="team-grid">
           {team.map((t, i) => (
             <div className="team-card" key={i}>
-              <div className="team-emoji">{t.emoji}</div>
+             <img src={t.img} alt={t.name} className="team-photo" />
               <h3>{t.name}</h3>
               <p>{t.role}</p>
             </div>
