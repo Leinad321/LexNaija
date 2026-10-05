@@ -13,6 +13,14 @@ const steps = [
   { step: "02", title: "Get a clear answer", desc: "LexNaija reads your situation, matches it to Nigerian law, and tells you exactly where you stand." },
   { step: "03", title: "Know your next step", desc: "Whether it's a phone call, a report, or just knowing your rights — you'll leave with a plan." },
 ];
+const helpAreas = [
+  { icon: "⚖️", label: "Human Rights", id: "human-rights" },
+  { icon: "🛡️", label: "Criminal Defence", id: "criminal" },
+  { icon: "🏠", label: "Family Law", id: "family" },
+  { icon: "❤️", label: "Domestic & Sexual Violence", id: "violence" },
+  { icon: "💼", label: "Employment", id: "employment" },
+  { icon: "🏘️", label: "Property", id: "property" },
+];
 
 export default function Home() {
   return (
@@ -61,6 +69,24 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="help-section">
+        <div className="help-inner">
+          <div className="section-label">Need a real lawyer?</div>
+          <h2>Find legal help near you</h2>
+          <p className="help-sub">
+            onnect with law firms, NGOs and legal aid organisations that can take your case further.
+          </p>
+          <div className="help-chips">
+            {helpAreas.map((a) => (
+              <Link key={a.id} to={`/find-help?area=${a.id}`} className="help-chip">
+                <span>{a.icon}</span> {a.label}
+              </Link>
+            ))}
+          </div>
+          <Link to="/find-help" className="btn-primary">Browse all legal help →</Link>
+          </div>
       </section>
 
       {/* CTA */}
